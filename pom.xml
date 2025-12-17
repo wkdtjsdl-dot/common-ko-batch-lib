@@ -11,7 +11,7 @@
 
     <groupId>com.idrsys.comm-on</groupId>
     <artifactId>ko-batch-lib</artifactId>
-    <version>0.0.2</version>
+    <version>0.0.3</version>
     <name>ko-batch-lib</name>
     <description>ko-batch-lib</description>
     <url/>

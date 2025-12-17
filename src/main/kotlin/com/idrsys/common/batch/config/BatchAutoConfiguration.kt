@@ -3,6 +3,7 @@ package com.idrsys.common.batch.config
 import com.idrsys.common.batch.core.BatchJob
 import com.idrsys.common.batch.core.BatchJobComponent
 import com.idrsys.common.batch.executor.BatchJobExecutor
+import com.idrsys.common.batch.executor.BatchJobLockManager
 import com.idrsys.common.batch.executor.BatchResultRecorder
 import com.idrsys.common.batch.recorder.NoOpBatchResultRecorder
 import org.springframework.boot.autoconfigure.AutoConfiguration
@@ -100,5 +101,20 @@ class BatchAutoConfiguration {
         recorder: BatchResultRecorder
     ): BatchJobExecutor {
         return BatchJobExecutor(jobRegistry, recorder)
+    }
+
+    /**
+     * Main batch job executor
+     *
+     * 배치 작업을 실행하고 결과를 기록하는 핵심 컴포넌트입니다.
+     *
+     * @param jobRegistry Auto-discovered batch job registry
+     * @param recorder Batch result recorder (custom or NoOp)
+     * @return BatchJobExecutor 인스턴스
+     */
+    @Bean
+    @ConditionalOnMissingBean
+    fun batchJobLockManager(): BatchJobLockManager {
+        return BatchJobLockManager()
     }
 }
